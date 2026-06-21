@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>再次感知｜足球竞猜的深度观察</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f4f4f2;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: #2b2b2b;
+            padding: 2.5rem 1.2rem;
+        }
+        .page-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        /* 卡片系统 —— 柔和边界与层次递进 */
+        .card-soft {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eae9e5;
+            padding: 2.2rem 2rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s;
+        }
+        .card-soft:hover {
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+        }
+        /* 开篇 —— 短句叙事 */
+        .opening-hero {
+            text-align: center;
+            padding: 2rem 0.8rem 1.2rem;
+        }
+        .opening-hero .tagline {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #7a7a7a;
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-bottom: 0.3rem;
+        }
+        .opening-hero h1 {
+            font-size: 2.6rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            color: #1f2a3a;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+        .opening-hero .sub {
+            font-size: 1.1rem;
+            color: #4b4f58;
+            max-width: 540px;
+            margin: 0 auto;
+            font-weight: 350;
+            border-bottom: 1px solid #dcdad4;
+            padding-bottom: 1.6rem;
+        }
+        /* 承接段落 —— 知识型口吻 */
+        .bridge-text {
+            font-size: 1.05rem;
+            color: #2c2e33;
+            padding: 0.2rem 0 0.4rem;
+        }
+        .bridge-text strong {
+            font-weight: 500;
+            color: #1f2a3a;
+        }
+        .bridge-text .soft-accent {
+            background: #f0eee9;
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+        }
+        /* 特点列表 (差异化横向网格) */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.6rem;
+            margin: 1.8rem 0 0.8rem;
+        }
+        .feature-item {
+            background: #fafaf8;
+            padding: 1.5rem 1rem;
+            border-radius: 18px;
+            border: 1px solid #eae7e1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+        .feature-item h3 {
+            font-size: 1.2rem;
+            font-weight: 450;
+            color: #1f2a3a;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #4b4f58;
+        }
+        /* 温和结尾 + FAQ摘要风格 */
+        .gentle-closing {
+            background: #f9f8f5;
+            border-left: 4px solid #acaaa3;
+            border-radius: 20px;
+            padding: 1.8rem 2rem;
+            margin-top: 0.5rem;
+        }
+        .gentle-closing p {
+            margin-bottom: 0.6rem;
+        }
+        .faq-mini {
+            margin-top: 1.4rem;
+            border-top: 1px dashed #d4d1ca;
+            padding-top: 1.2rem;
+        }
+        .faq-mini summary {
+            font-weight: 450;
+            color: #2f3a46;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            font-size: 1rem;
+        }
+        .faq-mini details {
+            margin-bottom: 0.8rem;
+        }
+        .faq-mini details p {
+            margin: 0.5rem 0 0 0.8rem;
+            font-size: 0.95rem;
+            color: #494e57;
+        }
+        .footnote {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.9rem;
+            color: #7c7c76;
+            border-top: 1px solid #dedcd6;
+            padding-top: 1.8rem;
+        }
+        a {
+            color: #2c4a5c;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #b5b9b0;
+            font-weight: 400;
+        }
+        a:hover {
+            text-decoration-color: #1f2a3a;
+            color: #1a2b38;
+        }
+        /* 响应式细节调整 */
+        @media (max-width: 640px) {
+            body { padding: 1.4rem 0.9rem; }
+            .opening-hero h1 { font-size: 2rem; }
+            .card-soft { padding: 1.6rem 1.2rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 900px) {
+            .page-wrap { padding: 0 2rem; }
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #e1dfd9;
+            margin: 1.2rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- 开篇短句 · 叙事锚点 -->
+    <div class="opening-hero card-soft">
+        <div class="tagline">· 再次停留 ·</div>
+        <h1>收藏一个判断坐标</h1>
+        <div class="sub">有些信息值得反复回来确认，<br>而「足球竞猜」恰好是那种越看越清晰的领域。</div>
+    </div>
+
+    <!-- 承接段落 —— 从浏览到持续关注 -->
+    <div class="card-soft bridge-text">
+        <p>在信息快速流动的日程里，我们常常与某个站点擦肩而过。但当你第二次、第三次打开同一个页面，那些细节才开始真正浮现。这也是为什么许多爱好者选择将 <a href="https://official-cn-guessscore.com">足球竞猜</a> 固定为自己的阅读节点——不是因为一次性的好奇心，而是因为每一轮赛事、每一组数据都延伸出新的观察角度。</p>
+        <p style="margin-top: 1rem;">从比赛节奏到积分趋势，从统计习惯到动态解读，这个平台提供的不只是即时数字，更是一种沉静的参照方式。当你把它加入收藏夹，等于为自己预留了一个可以反复校准判断的窗口。</p>
+        <!-- 嵌入第二个自然提及（非强制链接，只做语气承接） -->
+        <p style="margin-top: 1.2rem; font-style: italic; color: #656a6f;">很多人最初只是随手点开，后来发现每一次回访都能读到新鲜的脉络——这正是我们希望你留意的理由。</p>
+    </div>
+
+    <!-- 特点列表 —— 差异化卡片网格 -->
+    <div class="card-soft">
+        <h2 style="font-weight: 400; font-size: 1.6rem; color: #1f2a3a; margin-bottom: 0.2rem;">页面里藏着什么</h2>
+        <p style="color: #4f545c; margin-bottom: 0.8rem;">一些值得反复琢磨的侧面：</p>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h3>⚽ 节奏笔记</h3>
+                <p>比赛日与间歇期的数据对应，帮助理解不同阶段的情绪与概率分布。</p>
+            </div>
+            <div class="feature-item">
+                <h3>📋 对比习惯</h3>
+                <p>不是告诉你“谁更厉害”，而是展示不同队伍在类似情境下的模式差异。</p>
+            </div>
+            <div class="feature-item">
+                <h3>🧩 视角迁移</h3>
+                <p>从联赛结构到杯赛特性，每个页面都可以当作一个独立的分析切片。</p>
+            </div>
+            <div class="feature-item">
+                <h3>🔖 安静更新</h3>
+                <p>没有弹窗和冗余推送，内容自然生长，适合需要沉淀的阅读节奏。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 温和结尾 + FAQ 摘要风格（差异化的收纳方式） -->
+    <div class="gentle-closing">
+        <p><span style="font-weight: 450;">🔍 一个建议：</span>如果你愿意把这里当作长期关注的站点之一，可以每隔几轮比赛回来翻一翻——你会发现那些起初不起眼的段落，慢慢变成了自己的判断参照。</p>
+        <p style="margin-top: 0.7rem;">没有喧哗的引导，只有克制的信息排布。这也是为什么我们把 <a href="https://official-cn-guessscore.com">足球竞猜</a> 放在一个安静的句子里——它不需要被强调，只需要被记住。</p>
+        
+        <!-- FAQ 摘要（仅两个条目，符合“摘要”的轻量感） -->
+        <div class="faq-mini">
+            <details>
+                <summary>▸ 是否需要注册才可以浏览？</summary>
+                <p>绝大部分内容对访客开放，无需注册即可阅读。部分互动或个性化功能可能需要简单账号，但浏览核心信息没有门槛。</p>
+            </details>
+            <details>
+                <summary>▸ 内容更新频率如何？</summary>
+                <p>主要依据实际比赛日程进行更新，通常每个比赛日后会有相应梳理。没有固定推文数量压力，因此每一条都经过筛选与整合。</p>
+            </details>
+            <details>
+                <summary>▸ 适合刚开始了解足球竞猜的人吗？</summary>
+                <p>是的，页面并不预设知识背景。从基础概念到进阶视角都有覆盖，你可以选择从任何一段开始读。</p>
+            </details>
+        </div>
+        <p style="margin-top: 1.2rem; font-size: 0.95rem; color: #5d6066;">—— 把页面加入书签，就是给未来的自己留一个安静的参考入口。</p>
+    </div>
+
+    <!-- 底部脚注 · 克制 -->
+    <div class="footnote">
+        <span>持续关注 · 足球竞猜</span><br>
+        <span style="font-size: 0.75rem; color: #9e9e96;">观察沉淀 ｜ 不在多，在重复看见</span>
+    </div>
+
+</div>
+</body>
+</html>
