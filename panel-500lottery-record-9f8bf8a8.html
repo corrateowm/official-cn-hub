@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>500彩票网官方 - 信息卡片介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f9f9;
+            color: #1b2f3c;
+            line-height: 1.6;
+            padding: 24px 16px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-wrap {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* hero 卡片面积 */
+        .hero-card {
+            background: linear-gradient(145deg, #e4f3f0 0%, #cbe8e5 100%);
+            border-radius: 40px 24px 40px 24px;
+            padding: 40px 24px 36px;
+            margin-bottom: 32px;
+            box-shadow: 0 12px 28px -8px rgba(23, 78, 82, 0.18);
+            border: 1px solid rgba(62, 148, 136, 0.12);
+            transition: all 0.2s;
+        }
+
+        .hero-title {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #115e5a;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: #1f4d4b;
+            max-width: 640px;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            background: #ffffffc9;
+            backdrop-filter: blur(2px);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: #0d504d;
+            border: 1px solid #79bcb5;
+            font-weight: 500;
+        }
+
+        /* 网格卡片区域 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin: 32px 0 28px;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 28px 20px 24px;
+            box-shadow: 0 4px 12px rgba(0, 50, 50, 0.04);
+            border: 1px solid #d6ece9;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -8px rgba(28, 91, 85, 0.18);
+            border-color: #80c2bb;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: #deefed;
+            width: 48px;
+            height: 48px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #14625d;
+        }
+
+        .card-heading {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f514e;
+            margin: 6px 0 10px;
+        }
+
+        .card-text {
+            font-size: 0.96rem;
+            color: #2c4d4c;
+            opacity: 0.92;
+        }
+
+        .card-text + .card-text {
+            margin-top: 8px;
+        }
+
+        /* 人群卡片特殊装饰 */
+        .audience-card {
+            background: #f6fefd;
+            border-left: 6px solid #48a098;
+        }
+
+        /* 链接段落区域 */
+        .link-section {
+            background: #ffffffd9;
+            backdrop-filter: blur(2px);
+            padding: 28px 24px;
+            border-radius: 48px 16px 48px 16px;
+            margin: 24px 0 28px;
+            border: 1px solid #baddd8;
+            box-shadow: 0 6px 14px rgba(27, 77, 74, 0.04);
+        }
+
+        .link-section p {
+            font-size: 1rem;
+            color: #1a4140;
+            margin-bottom: 12px;
+        }
+
+        .link-section a {
+            color: #04756d;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #70bdb5;
+            padding-bottom: 1px;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .link-section a:hover {
+            color: #033f3b;
+            border-bottom-color: #0b534e;
+        }
+
+        .link-section .natural-link-slot {
+            background: #e6f4f1;
+            padding: 18px 20px;
+            border-radius: 40px 12px 40px 12px;
+            margin: 14px 0 6px;
+            border-left: 4px solid #38948c;
+        }
+
+        /* FAQ 摘要网格 */
+        .faq-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 22px;
+            margin: 30px 0 18px;
+        }
+
+        .faq-item {
+            padding: 8px 0 4px 0;
+            border-bottom: 1px dashed #bfdbd7;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #09504b;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .faq-q::before {
+            content: "▹";
+            color: #3e9c92;
+            font-weight: bold;
+        }
+
+        .faq-a {
+            font-size: 0.9rem;
+            color: #2a5854;
+            margin-top: 4px;
+            padding-left: 18px;
+        }
+
+        /* 辅助排版 */
+        .footnote {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #547a76;
+            border-top: 1px solid #c6dfdb;
+            padding-top: 20px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body {
+                padding: 16px 12px 32px;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .hero-card {
+                padding: 28px 18px;
+                border-radius: 32px 16px 32px 16px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .faq-mini-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .link-section {
+                padding: 22px 16px;
+                border-radius: 32px 10px 32px 10px;
+            }
+            .info-card {
+                padding: 22px 16px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero-card {
+                padding: 48px 40px 44px;
+            }
+            .link-section {
+                padding: 32px 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- hero 信息卡片主视觉 -->
+    <div class="hero-card">
+        <h1 class="hero-title">快速识别 · 500彩票网官方</h1>
+        <p class="hero-sub">从入口到界面，帮助你一眼判断平台用途与定位，减少信息噪音。</p>
+        <span class="hero-tagline">📋 信息卡片式 · 知识型指引</span>
+    </div>
+
+    <!-- 用途卡片 x3 -->
+    <div class="card-grid">
+        <div class="info-card">
+            <div class="card-icon">🎯</div>
+            <div class="card-heading">用途定位</div>
+            <div class="card-text">提供彩票资讯与相关数据展示，用户可快速了解彩票种类、玩法说明及开奖节奏。</div>
+            <div class="card-text" style="margin-top:10px; font-size:0.9rem; color:#3c6f6a;">—— 非购彩入口，侧重信息聚合。</div>
+        </div>
+        <div class="info-card">
+            <div class="card-icon">🧩</div>
+            <div class="card-heading">模块构成</div>
+            <div class="card-text">首页集成热门彩种导航、历史开奖记录、玩法规则卡片。布局以查询和浏览为主要任务。</div>
+            <div class="card-text" style="margin-top:8px; font-size:0.9rem;">适合日常查看开奖结果与规则更新。</div>
+        </div>
+        <div class="info-card">
+            <div class="card-icon">⚙️</div>
+            <div class="card-heading">操作逻辑</div>
+            <div class="card-text">页面按钮以跳转详情、筛选和排序为主，没有复杂注册流程，降低初次使用门槛。</div>
+        </div>
+    </div>
+
+    <!-- 适合人群 + 典型场景 (差异化卡片) -->
+    <div class="card-grid" style="margin-top: 8px;">
+        <div class="info-card audience-card">
+            <div class="card-icon">👥</div>
+            <div class="card-heading">适合人群</div>
+            <div class="card-text">• 彩票爱好者：想集中查阅多个彩种规则与走势。<br>• 信息研究者：需要历史开奖数据进行简单分析。<br>• 新手用户：希望用较清晰的结构了解彩票基础。</div>
+        </div>
+        <div class="info-card" style="background:#f4fcfb;">
+            <div class="card-icon">📌</div>
+            <div class="card-heading">典型场景</div>
+            <div class="card-text">· 开奖日快速核对号码<br>· 对比不同彩种玩法差异<br>· 查看近期奖池与派奖说明</div>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 (嵌入超链, 文本严格 = 500彩票网官方) -->
+    <div class="link-section">
+        <p>如果你希望直接打开平台主页，可以前往 <a href="https://panel-500lottery.com">500彩票网官方</a> 查看最新资讯与彩种列表。整个界面围绕信息展示设计，便于快速定位你需要的内容模块。</p>
+        <div class="natural-link-slot">
+            <p style="margin-bottom:0; font-weight:500;">💡 使用建议：</p>
+            <p style="margin-top:6px;">初次访问时，先浏览首页导航栏彩种分类；开奖结果页面通常按日期倒序排列，便于回溯。<a href="https://panel-500lottery.com" style="border-bottom:1px solid; font-weight:500;">500彩票网官方</a> 的内容区域以卡片和列表交替呈现，视觉层级清晰。</p>
+        </div>
+        <p style="margin-top:16px;">平台没有强制弹窗或自动跳转，浏览体验相对干净，适合作为信息查询的参考起点。</p>
+    </div>
+
+    <!-- FAQ 摘要 (4个常见问题/说明) -->
+    <div style="margin: 18px 0 10px;">
+        <h3 style="font-size:1.2rem; font-weight:600; color:#0a5c56; margin-bottom:10px;">❓ 常见疑问摘要</h3>
+    </div>
+    <div class="faq-mini-grid">
+        <div class="faq-item">
+            <div class="faq-q">需要注册才能浏览吗？</div>
+            <div class="faq-a">大部分内容（开奖结果、玩法说明）无需登录即可查看。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">数据更新频率如何？</div>
+            <div class="faq-a">开奖结果通常在官方公布后同步更新，历史数据保留期较长。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">页面是否适配手机？</div>
+            <div class="faq-a">采用响应式布局，在手机与平板上均可正常浏览信息卡片。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">有哪些彩种覆盖？</div>
+            <div class="faq-a">涵盖数字彩、乐透、竞猜等多个类别，具体以平台实际列表为准。</div>
+        </div>
+    </div>
+
+    <!-- 底部脚注 (仅做自然收束) -->
+    <div class="footnote">
+        — 信息页面 · 基于公开内容整理 —
+    </div>
+
+</div>
+</body>
+</html>
